@@ -16145,6 +16145,7 @@ public class MessagesController extends BaseController implements NotificationCe
         org.telegram.luckgram.square.SquareUi.clearCache(); // Luckgram 26: forget the cached link state and Square profile
         // Luckgram: private notes are stored per account on this device only; wipe them on logout / account deletion.
         org.telegram.luckgram.notes.UserNotesStore.wipeAccount(currentAccount, getUserConfig().getClientUserId());
+        org.telegram.luckgram.advisor.AiAdvisorFeature.wipeAccount(currentAccount, getUserConfig().getClientUserId()); // Luckgram: the advisor's saved lines too
         if (type == 1) {
             GramWalletStorage.wipeForUser(ApplicationLoader.applicationContext, currentAccount, getUserConfig().getClientUserId());
             unregistedPush();
