@@ -45,6 +45,9 @@ public final class LuckgramFeatures {
     public static final String AI_REPLY = "ai_reply";
     /** spec 24 */
     public static final String AI_POST = "ai_post";
+    /** "关系军师" in the ✦ menu and its per-chat memory (same keys as desktop). */
+    public static final String AI_ADVISOR = "ai_advisor";
+    public static final String AI_ADVISOR_MEMORY = "ai_advisor_memory";
     /** spec 18 */
     public static final String AI_ASSISTANT = "ai_assistant";
     public static final String AI_ASSISTANT_ROW = "ai_assistant_row";
@@ -194,6 +197,13 @@ public final class LuckgramFeatures {
         add(toggle(AI_REPLY, AI, true,
             "AI 回复", "AI reply",
             "✦ 菜单里的「帮我回复」：根据对话和草稿给出 3 条候选", "\"Help me reply\" in the ✦ menu: 3 suggestions from the chat and your draft"));
+        add(toggle(AI_ADVISOR, AI, true,
+            "关系军师", "Relationship advisor",
+            "✦ 菜单里的「关系军师」：看懂你和对方的聊天，给出判断和 3 条可发送的回复", "\"Relationship advisor\" in the ✦ menu: reads the chat, tells you where things stand, 3 replies"));
+        add(toggle(AI_ADVISOR_MEMORY, AI, false,
+            "关系军师的记忆", "Advisor memory",
+            "为每个聊天记住一句关系备注，下次不用重讲；只存在这台手机，面板里可随时「忘记」，关闭开关会全部删除", "Keeps one line about each chat's relationship for next time; stored on this phone only, \"Forget\" in the panel, turning this off deletes them all")
+            .onToggled(org.telegram.luckgram.advisor.AiAdvisorFeature::onMemoryToggled));
         add(toggle(FREE_TRANSCRIBE, AI, true,
             "免费语音转文字", "Free voice-to-text",
             "不需要会员，把语音消息和圆形视频转成文字", "Transcribe voice and video messages without Premium"));

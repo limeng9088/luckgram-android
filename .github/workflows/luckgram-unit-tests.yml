@@ -71,6 +71,7 @@ jobs:
             ai/LuckgramAiMarkdown.java \
             summary/ChatSummaryLogic.java \
             reply/AiReplyText.java \
+            advisor/AiAdvisorText.java \
             post/AiPostText.java \
             callrec/CallRecMixer.java \
             callrec/CallRecText.java \
