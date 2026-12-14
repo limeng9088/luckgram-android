@@ -45,7 +45,7 @@ public final class LuckgramFeatures {
     public static final String AI_REPLY = "ai_reply";
     /** spec 24 */
     public static final String AI_POST = "ai_post";
-    /** "关系军师" in the ✦ menu and its per-chat memory (same keys as desktop). */
+    /** "狗头军师" in the ✦ menu and its per-chat portraits (same keys as desktop). */
     public static final String AI_ADVISOR = "ai_advisor";
     public static final String AI_ADVISOR_MEMORY = "ai_advisor_memory";
     /** spec 18 */
@@ -198,11 +198,11 @@ public final class LuckgramFeatures {
             "AI 回复", "AI reply",
             "✦ 菜单里的「帮我回复」：根据对话和草稿给出 3 条候选", "\"Help me reply\" in the ✦ menu: 3 suggestions from the chat and your draft"));
         add(toggle(AI_ADVISOR, AI, true,
-            "关系军师", "Relationship advisor",
-            "✦ 菜单里的「关系军师」：看懂你和对方的聊天，给出判断和 3 条可发送的回复", "\"Relationship advisor\" in the ✦ menu: reads the chat, tells you where things stand, 3 replies"));
+            "狗头军师", "Relationship advisor",
+            "✦ 菜单里的「狗头军师」：按开源技能「狗头军师」的流程和知识库分析这段聊天，给出建议和可直接发送或填入的回复", "\"Relationship advisor\" in the ✦ menu: analyses the chat by the open-source goutoujunshi skill and its references, with advice and replies to send or use"));
         add(toggle(AI_ADVISOR_MEMORY, AI, false,
-            "关系军师的记忆", "Advisor memory",
-            "为每个聊天记住一句关系备注，下次不用重讲；只存在这台手机，面板里可随时「忘记」，关闭开关会全部删除", "Keeps one line about each chat's relationship for next time; stored on this phone only, \"Forget\" in the panel, turning this off deletes them all")
+            "狗头军师的画像", "Advisor profiles",
+            "为每个聊天对象保存画像：你自己写的，加上军师每次分析后自动补充和修正的；只存在这台手机，面板里可查看、撤销、清空，关闭开关会全部删除", "Keeps a profile of each person: what you wrote plus what the advisor adds after every analysis; stored on this phone only, you can see, undo and clear it in the panel, turning this off deletes them all")
             .onToggled(org.telegram.luckgram.advisor.AiAdvisorFeature::onMemoryToggled));
         add(toggle(FREE_TRANSCRIBE, AI, true,
             "免费语音转文字", "Free voice-to-text",
