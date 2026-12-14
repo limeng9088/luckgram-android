@@ -11232,6 +11232,14 @@ public class ChatActivity extends BaseFragment implements
             luckgramInputPanelContainer.setTranslationY(-windowInsetsStateHolder.getAnimatedMaxBottomInset()
                 - chatInputViewsContainer.getInputBubbleHeight()
                 - dp(ChatInputViewsContainer.INPUT_BUBBLE_BOTTOM + 6));
+            // the keyboard changes the room above the field: a tall panel is measured again
+            final int max = getLuckgramInputPanelMaxHeight();
+            if (max != luckgramInputPanelMaxHeight) {
+                luckgramInputPanelMaxHeight = max;
+                if (luckgramInputPanelContainer.getVisibility() == View.VISIBLE) {
+                    luckgramInputPanelContainer.requestLayout();
+                }
+            }
         }
     }
 
@@ -11242,7 +11250,20 @@ public class ChatActivity extends BaseFragment implements
     /** spec 21 需求 6: container for panels above the message field (AI writing undo hint, 20, 24). */
     public FrameLayout getLuckgramInputPanelContainer() {
         if (luckgramInputPanelContainer == null && contentView != null && getContext() != null) {
-            luckgramInputPanelContainer = new FrameLayout(getContext());
+            luckgramInputPanelContainer = new FrameLayout(getContext()) {
+                @Override
+                protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+                    // never taller than the room between the header and the message field
+                    int max = getLuckgramInputPanelMaxHeight();
+                    if (max > 0) {
+                        if (MeasureSpec.getMode(heightMeasureSpec) != MeasureSpec.UNSPECIFIED) {
+                            max = Math.min(max, MeasureSpec.getSize(heightMeasureSpec));
+                        }
+                        heightMeasureSpec = MeasureSpec.makeMeasureSpec(max, MeasureSpec.AT_MOST);
+                    }
+                    super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+                }
+            };
             luckgramInputPanelContainer.setBackground(Theme.createRoundRectDrawable(dp(16), getThemedColor(Theme.key_windowBackgroundWhite)));
             luckgramInputPanelContainer.setElevation(dp(2));
             luckgramInputPanelContainer.setVisibility(View.GONE);
@@ -11250,6 +11271,37 @@ public class ChatActivity extends BaseFragment implements
             updatePagedownButtonsPosition();
         }
         return luckgramInputPanelContainer;
+    }
+
+    private int luckgramInputPanelMaxHeight;
+    private int luckgramInputPanelReserve;
+
+    /** The room between the header and the message field (the keyboard counted), at least 160dp; 0 before layout. */
+    private int getLuckgramInputPanelMaxHeight() {
+        if (contentView == null || contentView.getMeasuredHeight() <= 0) {
+            return 0;
+        }
+        final float room = contentView.getMeasuredHeight()
+            - windowInsetsStateHolder.getAnimatedMaxBottomInset()
+            - chatInputViewsContainer.getInputBubbleHeight()
+            - dp(ChatInputViewsContainer.INPUT_BUBBLE_BOTTOM + 6)
+            - AndroidUtilities.statusBarHeight
+            - ActionBar.getCurrentActionBarHeight()
+            - dp(24);
+        return Math.max(dp(160), (int) room);
+    }
+
+    /**
+     * Luckgram: a tall panel above the message field (狗头军师) asks the list to keep its latest
+     * messages above it, the way it does for a taller message field. 0 gives the room back.
+     */
+    public void setLuckgramInputPanelReserve(int height) {
+        height = Math.max(0, height);
+        if (luckgramInputPanelReserve == height) {
+            return;
+        }
+        luckgramInputPanelReserve = height;
+        checkUi_chatListViewPaddings();
     }
 
     private void updateReactionsMentionButton(boolean animated) {
@@ -12377,6 +12429,7 @@ public class ChatActivity extends BaseFragment implements
         } else {
             paddingBottom = blurredViewBottomOffset + dp(9 + 7)
                 + inputIslandHeightCurrent
+                + luckgramInputPanelReserve // Luckgram: the advisor panel above the field
                 + getTopicTabsSideSize(TopicsTabsView.Position.BOTTOM)
                 + windowInsetsStateHolder.getAnimatedMaxBottomInset();
         }
