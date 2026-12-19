@@ -219,7 +219,7 @@ public final class LuckgramFeatures {
 
         add(toggle(org.telegram.luckgram.cicy.LuckgramCicy.FEATURE_KEY, AI, false,
             "CiCy 智能体", "CiCy agents",
-            "「+」面板里的「CiCy」：登录 CiCy 后查看自己的电脑，和上面的智能体对话（需开启精简输入栏）", "\"CiCy\" in the \"+\" panel: sign in to CiCy, see your computers and chat with their agents (needs the compact input bar)"));
+            "「发现」页里的「CiCy」：登录 CiCy 后查看自己的电脑，和上面的智能体对话", "\"CiCy\" on the Discover tab: sign in to CiCy, see your computers and chat with their agents"));
 
         // ---- 调试 / Debug (debug builds or unlocked debug tools only)
         add(toggle(DEBUG_DEMO, DEBUG, false,
