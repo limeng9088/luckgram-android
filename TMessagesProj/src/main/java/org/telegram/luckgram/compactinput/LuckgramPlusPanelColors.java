@@ -29,6 +29,8 @@ package org.telegram.luckgram.compactinput;
  * | voice input   | FFC18CFF | FF8E4FE8 |
  * | AI writing    | FFF58AE0 | FFB04CF0 |
  * | translate     | FF5CCBF5 | FF1E9BD6 |
+ * | emoji         | FFFF8FB8 | FFE8478A |
+ * | CiCy          | FF7C8AA5 | FF46546E |
  * </pre>
  */
 public final class LuckgramPlusPanelColors {
@@ -38,7 +40,7 @@ public final class LuckgramPlusPanelColors {
     private LuckgramPlusPanelColors() {
     }
 
-    /** Entry order: gallery, camera, file, location, contact, poll, quick replies, voice input, AI writing, translate, emoji. */
+    /** Entry order: gallery, camera, file, location, contact, poll, quick replies, voice input, AI writing, translate, emoji, CiCy. */
     private static final int[][] SQUARES = {
             {0xFF5EB5F7, 0xFF2A82E4},
             {0xFFFF7A85, 0xFFE8415A},
@@ -51,6 +53,7 @@ public final class LuckgramPlusPanelColors {
             {0xFFF58AE0, 0xFFB04CF0},
             {0xFF5CCBF5, 0xFF1E9BD6},
             {0xFFFF8FB8, 0xFFE8478A},
+            {0xFF7C8AA5, 0xFF46546E},
     };
 
     public static int icon(boolean dark) {
