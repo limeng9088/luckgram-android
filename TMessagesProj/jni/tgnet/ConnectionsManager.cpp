@@ -4038,3 +4038,20 @@ void ConnectionsManager::luckgramImportAuth(uint32_t datacenterId, ByteArray *au
         processRequestQueue(AllConnectionTypes, datacenterId);
     });
 }
+
+// Luckgram 10 (account backup): the server time from a temporary-key handshake of the main
+// datacenter, taken when the device clock is clearly off (more than 30 s from what we believe).
+// Without it a restored account on a phone with a wrong date never binds its temporary key: the
+// bind request carries a message id from the device clock and the server drops it. Network thread.
+void ConnectionsManager::luckgramSyncTime(uint32_t datacenterId, int32_t serverTimeDifference) {
+    if (datacenterId != currentDatacenterId && datacenterId != movingToDatacenterId) {
+        return;
+    }
+    int64_t delta = (int64_t) serverTimeDifference - (int64_t) timeDifference;
+    if (delta > -30 && delta < 30) {
+        return;
+    }
+    if (LOGS_ENABLED) DEBUG_D("account%u luckgram: time difference %d -> %d from handshake", instanceNum, timeDifference, serverTimeDifference);
+    timeDifference = serverTimeDifference;
+    lastOutgoingMessageId = 0;
+}

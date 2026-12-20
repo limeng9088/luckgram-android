@@ -64,6 +64,7 @@ public:
     // Luckgram 10 (account backup)
     ByteArray *luckgramExportAuth(uint32_t *datacenterId, int64_t *salt);
     void luckgramImportAuth(uint32_t datacenterId, ByteArray *authKey, int64_t salt);
+    void luckgramSyncTime(uint32_t datacenterId, int32_t serverTimeDifference);
     void setUserPremium(bool premium);
     void switchBackend(bool restart);
     void resumeNetwork(bool partial);

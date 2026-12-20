@@ -795,6 +795,12 @@ void Handshake::processHandshakeResponse_serverDHParams(TLObject *message, int64
 
         int32_t currentTime = (int32_t) (ConnectionsManager::getInstance(currentDatacenter->instanceNum).getCurrentTimeMillis() / 1000);
         timeDifference = dhInnerData->server_time - currentTime;
+        if (handshakeType != HandshakeTypePerm) {
+            // Luckgram 10 (account backup): a restored permanent key never ran a permanent
+            // handshake, so nothing has told the manager the server time yet. Tell it here,
+            // before auth.bindTempAuthKey takes its message id from the device clock.
+            ConnectionsManager::getInstance(currentDatacenter->instanceNum).luckgramSyncTime(currentDatacenter->datacenterId, timeDifference);
+        }
 
         handshakeServerSalt = new TL_future_salt();
         handshakeServerSalt->valid_since = currentTime + timeDifference - 5;
