@@ -193,7 +193,7 @@ public final class LuckgramBackup {
             sb.append(LuckgramStrings.get("，" + skipped + " 个已登录的账号已跳过", ", " + skipped + " already logged in skipped"));
         }
         if (failed > 0) {
-            sb.append(LuckgramStrings.get("，" + failed + " 个账号恢复失败（会话可能已在其他设备上被终止）", ", " + failed + " failed (the session may have been terminated on another device)"));
+            sb.append(LuckgramStrings.get("，" + failed + " 个账号恢复失败（请检查网络和手机的日期时间；会话也可能已在其他设备上被终止）", ", " + failed + " failed (check the network and the phone's date and time; the session may also have been terminated on another device)"));
         }
         return sb.toString();
     }
@@ -414,6 +414,9 @@ public final class LuckgramBackup {
         return -1;
     }
 
+    /** How long one account may take to answer before its restore counts as failed. */
+    private static final long RESTORE_TIMEOUT_MS = 40_000;
+
     private static void restoreOne(LuckgramBackupFormat.Account account, int slot, Utilities.Callback<TLRPC.User> done) {
         final long userId = account.userId;
         final String name = account.name;
@@ -425,7 +428,28 @@ public final class LuckgramBackup {
 
         TLRPC.TL_users_getUsers req = new TLRPC.TL_users_getUsers();
         req.id.add(new TLRPC.TL_inputUserSelf());
-        connectionsManager.sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+        // No answer (no network, a blocked server): fail after RESTORE_TIMEOUT_MS instead of
+        // leaving the progress dialog up for ever.
+        final boolean[] finished = {false};
+        final int[] token = {0};
+        final Runnable timeout = () -> {
+            if (finished[0]) {
+                return;
+            }
+            finished[0] = true;
+            FileLog.e("luckgram backup: restore timed out for account slot " + slot);
+            connectionsManager.cancelRequest(token[0], false);
+            connectionsManager.setUserId(0);
+            connectionsManager.cleanup(true);
+            done.run(null);
+        };
+        AndroidUtilities.runOnUIThread(timeout, RESTORE_TIMEOUT_MS);
+        token[0] = connectionsManager.sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+            if (finished[0]) {
+                return;
+            }
+            finished[0] = true;
+            AndroidUtilities.cancelRunOnUIThread(timeout);
             TLRPC.User user = null;
             if (response instanceof Vector) {
                 Vector<?> vector = (Vector<?>) response;
