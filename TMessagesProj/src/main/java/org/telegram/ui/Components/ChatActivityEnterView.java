@@ -6730,7 +6730,6 @@ public class ChatActivityEnterView extends FrameLayout implements
     private static final int PLUS_TRANSLATE = 10;
     private static final int PLUS_EMOJI = 11;
     /** spec 34 */
-    private static final int PLUS_CICY = 12;
     /** What Telegram asked for; the button itself stays hidden while the 「+」 panel holds the emoji tile. */
     private int luckgramEmojiButtonWanted = VISIBLE;
 
@@ -7086,9 +7085,6 @@ public class ChatActivityEnterView extends FrameLayout implements
         if (translateOutButton != null && parentFragment != null && !parentFragment.isSecretChat() && TranslateOutController.isEnabled()) {
             items.add(new org.telegram.luckgram.compactinput.LuckgramPlusPanel.Item(PLUS_TRANSLATE, R.drawable.msg_translate, TranslateOutStrings.button(), false));
         }
-        if (org.telegram.luckgram.cicy.LuckgramCicy.isEnabled()) {
-            items.add(new org.telegram.luckgram.compactinput.LuckgramPlusPanel.Item(PLUS_CICY, R.drawable.msg_bot, org.telegram.luckgram.cicy.LuckgramCicy.title(), false));
-        }
         return items;
     }
 
@@ -7154,10 +7150,6 @@ public class ChatActivityEnterView extends FrameLayout implements
             case PLUS_TRANSLATE:
                 // specs#104 §1: switch 「发送翻译」 on for this chat (or change / turn it off)
                 luckgramOpenSendTranslate();
-                break;
-            case PLUS_CICY:
-                hidePopup(false);
-                org.telegram.luckgram.cicy.LuckgramCicy.open(getContext());
                 break;
         }
     }

@@ -6,7 +6,7 @@ import org.telegram.luckgram.LuckgramSettings;
 import org.telegram.messenger.browser.Browser;
 
 /**
- * Luckgram spec 34: 「CiCy」 in the 「+」 panel opens the CiCy web app (the web build of cicy-mobile)
+ * Luckgram spec 34: 「CiCy」 on the Discover tab opens the CiCy web app (the web build of cicy-mobile)
  * in the in-app browser: sign in to CiCy, see your machines, chat with their agents. Nothing from
  * Telegram is passed to the page; it keeps its own sign-in in the browser's storage.
  * Keep the key and the address in sync with iOS ({@code LuckgramCicy}) and desktop ({@code Luckgram::Cicy}).
