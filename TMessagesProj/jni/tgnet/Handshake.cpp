@@ -885,7 +885,10 @@ void Handshake::processHandshakeResponse_serverDHParamsAnswer(TLObject *message,
                 TL_auth_bindTempAuthKey *request = new TL_auth_bindTempAuthKey();
                 request->initFunc = [&, request, connection](int64_t messageId) {
                     TL_bind_auth_key_inner *inner = new TL_bind_auth_key_inner();
-                    inner->expires_at = ConnectionsManager::getInstance(currentDatacenter->instanceNum).getCurrentTime() + timeDifference + TEMP_AUTH_KEY_EXPIRE_TIME;
+                    // Luckgram 10: timeDifference is measured against the raw device clock, so add it to
+                    // the raw clock. getCurrentTime() already holds the manager's own correction, and on
+                    // a phone with a wrong date the two together put expires_at years off.
+                    inner->expires_at = (int32_t) (ConnectionsManager::getInstance(currentDatacenter->instanceNum).getCurrentTimeMillis() / 1000) + timeDifference + TEMP_AUTH_KEY_EXPIRE_TIME;
                     inner->perm_auth_key_id = currentDatacenter->authKeyPermId;
                     inner->temp_auth_key_id = authKeyTempPendingId;
                     RAND_bytes((uint8_t *) &inner->nonce, 8);
